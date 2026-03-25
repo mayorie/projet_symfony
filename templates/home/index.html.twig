@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <div class="example-wrapper">
+        <h1>Hero Forge 🛡️</h1>
+
+        {% if app.user %}
+            <p>Bienvenue {{ app.user.username }} 👋</p>
+
+            <a href="{{ path('app_logout') }}">Se déconnecter</a>
+        {% else %}
+            <a href="{{ path('app_login') }}">Se connecter</a>
+            <br>
+            <a href="{{ path('app_register') }}">S'inscrire</a>
+        {% endif %}
+    </div>
+{% endblock %}

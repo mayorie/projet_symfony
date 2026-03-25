@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+# This file is the entry point to configure the routes of your app.
+# Methods with the #[Route] attribute are automatically imported.
+# See also https://symfony.com/doc/current/routing.html
+
+# To list all registered routes, run the following command:
+#   bin/console debug:router
+
+controllers:
+    resource: routing.controllers
+
+api_v1_race_list:
+    path: /api/v1/races
+    controller: App\Controller\Api\v1\RacesApiController::list
+    methods: GET
+
+api_v1_race_get:
+    path: /api/v1/races/{id}
+    controller: App\Controller\Api\v1\RaceApiController::get
+    methods: GET
+
+api_v1_classes_list:
+    path: /api/v1/classes
+    controller: App\Controller\Api\v1\ClassesApiController::list
+    methods: GET
+
+api_v1_class_get:
+    path: /api/v1/classes/{id}
+    controller: App\Controller\Api\v1\ClassApiController::get
+    methods: GET
+
+api_v1_skills_list:
+    path: /api/v1/skills
+    controller: App\Controller\Api\v1\SkillsApiController::list
+    methods: GET
+
+api_v1_characters_list:
+    path: /api/v1/characters
+    controller: App\Controller\Api\v1\CharactersApiController::list
+    methods: GET
+
+api_v1_character_get:
+    path: /api/v1/characters/{id}
+    controller: App\Controller\Api\v1\CharacterApiController::get
+    methods: GET
+
+api_v1_partys_list:
+    path: /api/v1/partys
+    controller: App\Controller\Api\v1\PartysApiController::list
+    methods: GET
+
+api_v1_party_get:
+    path: /api/v1/partys/{id}
+    controller: App\Controller\Api\v1\PartyApiController::get
+    methods: GET

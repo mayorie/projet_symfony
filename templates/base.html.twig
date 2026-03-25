@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Hero Forge{% endblock %}</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    {# Bootstrap (rapide pour styliser) #}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    {% block stylesheets %}{% endblock %}
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-3">
+    <a class="navbar-brand" href="{{ path('app_home') }}">Hero Forge</a>
+
+    <div class="ms-auto">
+        {% if app.user %}
+            <span class="text-white me-3">
+                👤 {{ app.user.userIdentifier }}
+            </span>
+            <a href="{{ path('app_logout') }}" class="btn btn-outline-light btn-sm">Logout</a>
+        {% else %}
+            <a href="{{ path('app_login') }}" class="btn btn-outline-light btn-sm me-2">Login</a>
+            <a href="{{ path('app_register') }}" class="btn btn-warning btn-sm">Register</a>
+        {% endif %}
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% block body %}{% endblock %}
+</div>
+
+{% block javascripts %}{% endblock %}
+
+</body>
+</html>
