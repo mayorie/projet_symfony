@@ -1,4 +1,8 @@
-ajout d'api : 
-pas besoin de toucher à services.yaml c'est automatique
-il faut juste ajouté une route du controller dans le routes.yaml
-enfin s'inspirer de raceapicontroller.php
+vérifier que composer et php soient installés
+avec les bonnes dépendances
+
+php bin/console doctrine:database:create
+php bin/console doctrine:schema:update --force
+php bin/console doctrine:fixtures:load
+
+symfony serve --no-tls
